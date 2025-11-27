@@ -2,12 +2,28 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertQuizScoreSchema } from "@shared/schema";
+import { setupAuth, isAuthenticated } from "./replitAuth";
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  
+  // Setup authentication
+  await setupAuth(app);
+
+  // Auth routes
+  app.get("/api/auth/user", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      res.json(user);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
+
+  // Content routes (public - no auth required)
   app.get("/api/readings", async (req, res) => {
     try {
       const readings = await storage.getReadings();
@@ -44,11 +60,14 @@ export async function registerRoutes(
     }
   });
 
-  app.get("/api/progress", async (req, res) => {
+  // Progress routes (authenticated - user-specific)
+  app.get("/api/progress", isAuthenticated, async (req: any, res) => {
     try {
-      const progress = await storage.getProgress();
+      const userId = req.user.claims.sub;
+      const progress = await storage.getProgress(userId);
       res.json(progress);
     } catch (error) {
+      console.error("Error fetching progress:", error);
       res.status(500).json({ error: "Failed to fetch progress" });
     }
   });
@@ -62,16 +81,18 @@ export async function registerRoutes(
     }
   });
 
-  app.post("/api/progress/quiz", async (req, res) => {
+  app.post("/api/progress/quiz", isAuthenticated, async (req: any, res) => {
     try {
       const parsed = insertQuizScoreSchema.safeParse(req.body);
       if (!parsed.success) {
         return res.status(400).json({ error: "Invalid quiz score data" });
       }
       
-      const score = await storage.addQuizScore(parsed.data);
+      const userId = req.user.claims.sub;
+      const score = await storage.addQuizScore(userId, parsed.data);
       res.json(score);
     } catch (error) {
+      console.error("Error saving quiz score:", error);
       res.status(500).json({ error: "Failed to save quiz score" });
     }
   });

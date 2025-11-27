@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { 
@@ -11,10 +12,12 @@ import {
   GraduationCap,
   Trophy,
   Target,
-  TrendingUp
+  TrendingUp,
+  LogIn
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { UserProgress, QuizScore } from "@shared/schema";
+import { useAuth } from "@/hooks/useAuth";
+import { UserProgressData, QuizScoreData } from "@shared/schema";
 
 interface ProgressStats {
   readingTotal: number;
@@ -25,16 +28,18 @@ interface ProgressStats {
 
 export default function ProgressPage() {
   const { t } = useLanguage();
+  const { isAuthenticated, isLoading: authLoading } = useAuth();
 
-  const { data: progress, isLoading: progressLoading } = useQuery<UserProgress>({
+  const { data: progress, isLoading: progressLoading } = useQuery<UserProgressData>({
     queryKey: ["/api/progress"],
+    enabled: isAuthenticated,
   });
 
   const { data: stats, isLoading: statsLoading } = useQuery<ProgressStats>({
     queryKey: ["/api/progress/stats"],
   });
 
-  const isLoading = progressLoading || statsLoading;
+  const isLoading = authLoading || (isAuthenticated && (progressLoading || statsLoading));
 
   const getProgressPercentage = (completed: number, total: number) => {
     if (total === 0) return 0;
@@ -150,7 +155,29 @@ export default function ProgressPage() {
         </p>
       </div>
 
-      {!hasProgress ? (
+      {!isAuthenticated ? (
+        <Card className="p-12 text-center">
+          <div className="flex flex-col items-center gap-4">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10">
+              <LogIn className="h-10 w-10 text-primary" />
+            </div>
+            <div>
+              <h2 className="text-xl font-semibold mb-2">{t("auth.loginRequired")}</h2>
+              <p className="text-muted-foreground mb-4">{t("progress.keepLearning")}</p>
+              <Button
+                onClick={() => {
+                  window.location.href = "/api/login";
+                }}
+                className="gap-2"
+                data-testid="button-login-progress"
+              >
+                <LogIn className="h-4 w-4" />
+                {t("auth.login")}
+              </Button>
+            </div>
+          </div>
+        </Card>
+      ) : !hasProgress ? (
         <Card className="p-12 text-center">
           <div className="flex flex-col items-center gap-4">
             <div className="flex h-20 w-20 items-center justify-center rounded-full bg-muted">
@@ -233,7 +260,7 @@ export default function ProgressPage() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  {progress.quizScores.slice(-10).reverse().map((score, index) => (
+                  {progress.quizScores.slice(-10).reverse().map((score: QuizScoreData, index: number) => (
                     <div 
                       key={index}
                       className="flex items-center gap-4 p-3 rounded-lg bg-muted/50"

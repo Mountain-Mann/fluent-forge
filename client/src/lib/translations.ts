@@ -83,6 +83,11 @@ type TranslationKeys = {
   // Language
   "language.select": string;
   "language.native": string;
+  
+  // Auth
+  "auth.login": string;
+  "auth.logout": string;
+  "auth.loginRequired": string;
 };
 
 type Translations = Record<LanguageCode, TranslationKeys>;
@@ -154,6 +159,9 @@ export const translations: Translations = {
     "theme.system": "System",
     "language.select": "Select Language",
     "language.native": "Your Native Language",
+    "auth.login": "Log In",
+    "auth.logout": "Log Out",
+    "auth.loginRequired": "Please log in to track your progress",
   },
   es: {
     "nav.reading": "Lectura",
@@ -221,6 +229,9 @@ export const translations: Translations = {
     "theme.system": "Sistema",
     "language.select": "Seleccionar Idioma",
     "language.native": "Tu Idioma Nativo",
+    "auth.login": "Iniciar sesión",
+    "auth.logout": "Cerrar sesión",
+    "auth.loginRequired": "Inicia sesión para seguir tu progreso",
   },
   fr: {
     "nav.reading": "Lecture",
@@ -288,6 +299,9 @@ export const translations: Translations = {
     "theme.system": "Système",
     "language.select": "Choisir la Langue",
     "language.native": "Votre Langue Maternelle",
+    "auth.login": "Se connecter",
+    "auth.logout": "Se déconnecter",
+    "auth.loginRequired": "Connectez-vous pour suivre vos progrès",
   },
   de: {
     "nav.reading": "Lesen",
@@ -355,6 +369,9 @@ export const translations: Translations = {
     "theme.system": "System",
     "language.select": "Sprache wählen",
     "language.native": "Ihre Muttersprache",
+    "auth.login": "Anmelden",
+    "auth.logout": "Abmelden",
+    "auth.loginRequired": "Melden Sie sich an, um Ihren Fortschritt zu verfolgen",
   },
   pt: {
     "nav.reading": "Leitura",
@@ -422,6 +439,9 @@ export const translations: Translations = {
     "theme.system": "Sistema",
     "language.select": "Selecionar Idioma",
     "language.native": "Seu Idioma Nativo",
+    "auth.login": "Entrar",
+    "auth.logout": "Sair",
+    "auth.loginRequired": "Faça login para acompanhar seu progresso",
   },
   zh: {
     "nav.reading": "阅读",
@@ -489,6 +509,9 @@ export const translations: Translations = {
     "theme.system": "系统",
     "language.select": "选择语言",
     "language.native": "你的母语",
+    "auth.login": "登录",
+    "auth.logout": "退出",
+    "auth.loginRequired": "请登录以跟踪您的进度",
   },
   ja: {
     "nav.reading": "リーディング",
@@ -556,6 +579,9 @@ export const translations: Translations = {
     "theme.system": "システム",
     "language.select": "言語を選択",
     "language.native": "あなたの母語",
+    "auth.login": "ログイン",
+    "auth.logout": "ログアウト",
+    "auth.loginRequired": "進捗を追跡するにはログインしてください",
   },
   ko: {
     "nav.reading": "읽기",
@@ -623,6 +649,9 @@ export const translations: Translations = {
     "theme.system": "시스템",
     "language.select": "언어 선택",
     "language.native": "모국어",
+    "auth.login": "로그인",
+    "auth.logout": "로그아웃",
+    "auth.loginRequired": "진도를 추적하려면 로그인하세요",
   },
   ar: {
     "nav.reading": "القراءة",
@@ -690,6 +719,9 @@ export const translations: Translations = {
     "theme.system": "النظام",
     "language.select": "اختر اللغة",
     "language.native": "لغتك الأم",
+    "auth.login": "تسجيل الدخول",
+    "auth.logout": "تسجيل الخروج",
+    "auth.loginRequired": "يرجى تسجيل الدخول لتتبع تقدمك",
   },
   hi: {
     "nav.reading": "पढ़ना",
@@ -757,6 +789,9 @@ export const translations: Translations = {
     "theme.system": "सिस्टम",
     "language.select": "भाषा चुनें",
     "language.native": "आपकी मातृभाषा",
+    "auth.login": "लॉग इन",
+    "auth.logout": "लॉग आउट",
+    "auth.loginRequired": "अपनी प्रगति ट्रैक करने के लिए लॉग इन करें",
   },
   ru: {
     "nav.reading": "Чтение",
@@ -824,6 +859,9 @@ export const translations: Translations = {
     "theme.system": "Системная",
     "language.select": "Выбрать язык",
     "language.native": "Ваш родной язык",
+    "auth.login": "Войти",
+    "auth.logout": "Выйти",
+    "auth.loginRequired": "Войдите, чтобы отслеживать свой прогресс",
   },
 };
 

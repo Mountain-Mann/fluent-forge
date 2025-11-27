@@ -1,4 +1,62 @@
 import { z } from "zod";
+import { sql } from "drizzle-orm";
+import {
+  index,
+  jsonb,
+  pgTable,
+  timestamp,
+  varchar,
+  text,
+  integer,
+} from "drizzle-orm/pg-core";
+
+// Session storage table for Replit Auth
+export const sessions = pgTable(
+  "sessions",
+  {
+    sid: varchar("sid").primaryKey(),
+    sess: jsonb("sess").notNull(),
+    expire: timestamp("expire").notNull(),
+  },
+  (table) => [index("IDX_session_expire").on(table.expire)],
+);
+
+// User storage table for Replit Auth
+export const users = pgTable("users", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  email: varchar("email").unique(),
+  firstName: varchar("first_name"),
+  lastName: varchar("last_name"),
+  profileImageUrl: varchar("profile_image_url"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export type UpsertUser = typeof users.$inferInsert;
+export type User = typeof users.$inferSelect;
+
+// User progress table - stores progress per user
+export const userProgress = pgTable("user_progress", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  readingCompleted: text("reading_completed").array().default([]),
+  dialoguesCompleted: text("dialogues_completed").array().default([]),
+  vocabularyMastered: text("vocabulary_mastered").array().default([]),
+  grammarCompleted: text("grammar_completed").array().default([]),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Quiz scores table - stores individual quiz attempts
+export const quizScores = pgTable("quiz_scores", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  type: varchar("type", { length: 20 }).notNull(),
+  itemId: varchar("item_id").notNull(),
+  score: integer("score").notNull(),
+  total: integer("total").notNull(),
+  completedAt: timestamp("completed_at").defaultNow(),
+});
 
 // Reading Passage Schema
 export interface ReadingPassage {
@@ -76,17 +134,18 @@ export interface GrammarExercise {
   explanation: string;
 }
 
-// User Progress Schema
-export interface UserProgress {
+// User Progress Schema (for API responses)
+export interface UserProgressData {
   id: string;
+  userId: string;
   readingCompleted: string[];
   dialoguesCompleted: string[];
   vocabularyMastered: string[];
   grammarCompleted: string[];
-  quizScores: QuizScore[];
+  quizScores: QuizScoreData[];
 }
 
-export interface QuizScore {
+export interface QuizScoreData {
   type: "reading" | "dialogue" | "vocabulary" | "grammar";
   itemId: string;
   score: number;

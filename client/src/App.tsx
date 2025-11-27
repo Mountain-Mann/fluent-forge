@@ -9,6 +9,7 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import { AppSidebar } from "@/components/AppSidebar";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LanguageSelector } from "@/components/LanguageSelector";
+import { UserMenu } from "@/components/UserMenu";
 import ReadingPage from "@/pages/reading";
 import DialoguesPage from "@/pages/dialogues";
 import VocabularyPage from "@/pages/vocabulary";
@@ -49,6 +50,7 @@ function App() {
                     <div className="flex items-center gap-2">
                       <LanguageSelector />
                       <ThemeToggle />
+                      <UserMenu />
                     </div>
                   </header>
                   <main className="flex-1 overflow-y-auto">
