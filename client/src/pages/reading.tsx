@@ -276,15 +276,15 @@ export default function ReadingPage() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary shrink-0">
                   <BookOpen className="h-6 w-6" />
                 </div>
-                <div className="space-y-1">
-                  <CardTitle className="text-lg font-semibold leading-tight" data-testid={`text-title-${passage.id}`}>
+                <div className="space-y-1 min-w-0 flex-1">
+                  <CardTitle className="text-lg font-semibold leading-tight truncate" data-testid={`text-title-${passage.id}`}>
                     {passage.title}
                   </CardTitle>
-                  <CardDescription className="flex items-center gap-2">
-                    <Badge variant="outline" className="text-xs" data-testid={`badge-level-${passage.id}`}>
+                  <CardDescription className="flex items-center gap-2 flex-wrap">
+                    <Badge variant="outline" className="text-xs shrink-0" data-testid={`badge-level-${passage.id}`}>
                       {passage.level}
                     </Badge>
-                    <span className="text-xs" data-testid={`text-question-count-${passage.id}`}>
+                    <span className="text-xs whitespace-nowrap" data-testid={`text-question-count-${passage.id}`}>
                       {passage.questions.length} {t("common.question").toLowerCase()}s
                     </span>
                   </CardDescription>
