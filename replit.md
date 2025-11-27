@@ -63,7 +63,7 @@ shared/
 - Words organized by themes (Food, Family, Home, Time, Weather)
 - Flashcard practice with flip animation
 - Multiple-choice quiz mode
-- Translations in 10 languages
+- Translations in 11 languages (including Russian)
 
 ### 4. Grammar Section
 - Beginner grammar lessons (To Be, Articles, Present Simple, Pronouns, There is/are)
@@ -86,13 +86,15 @@ shared/
 - `POST /api/progress/quiz` - Submit quiz score
 
 ## Supported Languages
-English, Spanish, French, German, Portuguese, Chinese, Japanese, Korean, Arabic, Hindi
+English, Spanish, French, German, Portuguese, Russian, Chinese, Japanese, Korean, Arabic, Hindi
 
 ## User Preferences
 - Theme: Light/Dark/System with localStorage persistence
 - Language: Selected native language with localStorage persistence
 
 ## Recent Changes
+- Added Russian language support (11th language)
+- Fixed text overflow in reading passage cards when sidebar is open
 - Initial implementation of all core features
 - Multi-language translation support for UI
 - Dark mode support
