@@ -10,7 +10,6 @@ export const vocabulary: VocabularyTheme[] = [
         id: "food-1",
         word: "apple",
         translation: { es: "manzana", fr: "pomme", de: "Apfel", pt: "maçã", ru: "яблоко", zh: "苹果", ja: "りんご", ko: "사과", ar: "تفاحة", hi: "सेब" },
-        example: "I eat an apple every day.",
         imageIcon: "apple",
       },
       {
