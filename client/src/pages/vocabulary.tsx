@@ -346,9 +346,6 @@ export default function VocabularyPage() {
                         <CardTitle className="text-lg">
                           {q.word.translation[language] || q.word.translation.es || "?"}
                         </CardTitle>
-                        <CardDescription className="text-sm italic">
-                          {q.word.example}
-                        </CardDescription>
                       </div>
                     </div>
                   </CardHeader>
