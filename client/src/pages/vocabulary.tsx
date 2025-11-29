@@ -54,6 +54,7 @@ export default function VocabularyPage() {
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
   const [shuffledWords, setShuffledWords] = useState<VocabularyWord[]>([]);
+  const [quizQuestions, setQuizQuestions] = useState<Array<{ word: VocabularyWord; options: string[] }>>([]);
 
   const { data: themes, isLoading } = useQuery<VocabularyTheme[]>({
     queryKey: ["/api/vocabulary"],
@@ -73,10 +74,26 @@ export default function VocabularyPage() {
     },
   });
 
+  const generateQuizOptions = (correctWord: VocabularyWord, allWords: VocabularyWord[]): string[] => {
+    const options = [correctWord.word];
+    const otherWords = allWords.filter((w) => w.id !== correctWord.id);
+    const shuffledOthers = [...otherWords].sort(() => Math.random() - 0.5).slice(0, 3);
+    shuffledOthers.forEach((w) => options.push(w.word));
+    return [...options].sort(() => Math.random() - 0.5);
+  };
+
   useEffect(() => {
     if (selectedTheme && (mode === "quiz" || mode === "flashcards")) {
       const shuffled = [...selectedTheme.words].sort(() => Math.random() - 0.5);
       setShuffledWords(shuffled);
+      
+      if (mode === "quiz") {
+        const questions = shuffled.map((word) => ({
+          word,
+          options: generateQuizOptions(word, selectedTheme.words),
+        }));
+        setQuizQuestions(questions);
+      }
     }
   }, [selectedTheme, mode]);
 
@@ -138,35 +155,29 @@ export default function VocabularyPage() {
   };
 
   const handleSubmitQuiz = () => {
-    if (!selectedTheme) return;
+    if (!selectedTheme || !quizQuestions.length) return;
     
-    const correctCount = shuffledWords.filter(
-      (word, index) => quizAnswers[index] === 0
-    ).length;
+    const correctCount = quizQuestions.filter((q, index) => {
+      const selectedOptionIndex = quizAnswers[index];
+      return selectedOptionIndex !== undefined && q.options[selectedOptionIndex] === q.word.word;
+    }).length;
 
     submitMutation.mutate({
       themeId: selectedTheme.id,
       score: correctCount,
-      total: shuffledWords.length,
+      total: quizQuestions.length,
     });
 
     setQuizSubmitted(true);
   };
 
-  const generateQuizOptions = (correctWord: VocabularyWord, allWords: VocabularyWord[]): string[] => {
-    const options = [correctWord.word];
-    const otherWords = allWords.filter((w) => w.id !== correctWord.id);
-    const shuffledOthers = otherWords.sort(() => Math.random() - 0.5).slice(0, 3);
-    shuffledOthers.forEach((w) => options.push(w.word));
-    return options.sort(() => Math.random() - 0.5);
-  };
-
   const getQuizScore = () => {
-    if (!shuffledWords.length) return { correct: 0, total: 0 };
-    const correct = shuffledWords.filter(
-      (_, index) => quizAnswers[index] === 0
-    ).length;
-    return { correct, total: shuffledWords.length };
+    if (!quizQuestions.length) return { correct: 0, total: 0 };
+    const correct = quizQuestions.filter((q, index) => {
+      const selectedOptionIndex = quizAnswers[index];
+      return selectedOptionIndex !== undefined && q.options[selectedOptionIndex] === q.word.word;
+    }).length;
+    return { correct, total: quizQuestions.length };
   };
 
   if (isLoading) {
@@ -293,10 +304,14 @@ export default function VocabularyPage() {
 
     if (mode === "quiz") {
       const score = getQuizScore();
-      const quizQuestions = shuffledWords.map((word, index) => ({
-        word,
-        options: generateQuizOptions(word, selectedTheme.words),
-      }));
+      
+      if (!quizQuestions.length) {
+        return (
+          <div className="p-6 flex items-center justify-center">
+            <Skeleton className="h-32 w-full max-w-md" />
+          </div>
+        );
+      }
 
       return (
         <div className="p-6 max-w-3xl mx-auto space-y-6">
