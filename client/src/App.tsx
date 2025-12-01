@@ -10,6 +10,7 @@ import { AppSidebar } from "@/components/AppSidebar";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LanguageSelector } from "@/components/LanguageSelector";
 import { UserMenu } from "@/components/UserMenu";
+import HomePage from "@/pages/home";
 import ReadingPage from "@/pages/reading";
 import DialoguesPage from "@/pages/dialogues";
 import VocabularyPage from "@/pages/vocabulary";
@@ -20,7 +21,8 @@ import NotFound from "@/pages/not-found";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={ReadingPage} />
+      <Route path="/" component={HomePage} />
+      <Route path="/reading" component={ReadingPage} />
       <Route path="/dialogues" component={DialoguesPage} />
       <Route path="/vocabulary" component={VocabularyPage} />
       <Route path="/grammar" component={GrammarPage} />

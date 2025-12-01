@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { BookOpen, MessageCircle, Layers, GraduationCap, BarChart3 } from "lucide-react";
+import { Home, BookOpen, MessageCircle, Layers, GraduationCap, BarChart3, Flame } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -14,7 +14,8 @@ import {
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const navItems = [
-  { key: "nav.reading", icon: BookOpen, href: "/" },
+  { key: "nav.home", icon: Home, href: "/" },
+  { key: "nav.reading", icon: BookOpen, href: "/reading" },
   { key: "nav.dialogues", icon: MessageCircle, href: "/dialogues" },
   { key: "nav.vocabulary", icon: Layers, href: "/vocabulary" },
   { key: "nav.grammar", icon: GraduationCap, href: "/grammar" },
@@ -36,11 +37,11 @@ export function AppSidebar() {
         <Link href="/">
           <div className="flex items-center gap-3 cursor-pointer" data-testid="link-logo">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
-              <BookOpen className="h-5 w-5 text-primary-foreground" />
+              <Flame className="h-5 w-5 text-primary-foreground" />
             </div>
             <div className="flex flex-col">
-              <span className="font-semibold text-lg leading-tight">LearnEnglish</span>
-              <span className="text-xs text-muted-foreground">Beginner Course</span>
+              <span className="font-semibold text-lg leading-tight">Fluent Forge</span>
+              <span className="text-xs text-muted-foreground">Learn English Easily</span>
             </div>
           </div>
         </Link>
