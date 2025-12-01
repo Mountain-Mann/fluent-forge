@@ -10,6 +10,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarFooter,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -25,16 +26,21 @@ const navItems = [
 export function AppSidebar() {
   const [location] = useLocation();
   const { t } = useLanguage();
+  const { setOpenMobile } = useSidebar();
 
   const isActive = (href: string) => {
     if (href === "/") return location === "/";
     return location.startsWith(href);
   };
 
+  const handleLinkClick = () => {
+    setOpenMobile(false);
+  };
+
   return (
     <Sidebar>
       <SidebarHeader className="p-4">
-        <Link href="/">
+        <Link href="/" onClick={handleLinkClick}>
           <div className="flex items-center gap-3 cursor-pointer" data-testid="link-logo">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
               <Flame className="h-5 w-5 text-primary-foreground" />
@@ -61,7 +67,7 @@ export function AppSidebar() {
                       isActive={active}
                       data-testid={`nav-${item.key.split('.')[1]}`}
                     >
-                      <Link href={item.href}>
+                      <Link href={item.href} onClick={handleLinkClick}>
                         <Icon className="h-5 w-5" />
                         <span>{t(item.key)}</span>
                       </Link>
