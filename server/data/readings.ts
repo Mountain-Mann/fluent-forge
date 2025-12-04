@@ -5,37 +5,95 @@ export const readings: ReadingPassage[] = [
     id: "reading-1",
     title: "My Family",
     level: "beginner",
-    content: `My name is Maria. I am from Spain. I have a small family. My father's name is Carlos. He is a teacher. My mother's name is Ana. She is a nurse. I have one brother. His name is Pablo. He is 15 years old. I am 12 years old.
-
-We live in a house in Madrid. Our house has three bedrooms. I have my own room. It is small but I like it. My room has a bed, a desk, and a bookshelf.
-
-On weekends, we eat breakfast together. My mother makes eggs and toast. After breakfast, we go to the park. We play football and have fun.
-
-I love my family very much.`,
+    category: "Daily Life",
+    description: "Learn about family members and daily routines through Maria's story.",
+    sections: [
+      {
+        id: "1.1",
+        content: "My name is Maria. I am from Spain. I have a small family. My father's name is Carlos. He is a teacher. My mother's name is Ana. She is a nurse.",
+      },
+      {
+        id: "1.2",
+        content: "I have one brother. His name is Pablo. He is 15 years old. I am 12 years old. Pablo likes to play video games. I like to read books.",
+      },
+      {
+        id: "1.3",
+        content: "We live in a house in Madrid. Our house has three bedrooms. I have my own room. It is small but I like it. My room has a bed, a desk, and a bookshelf.",
+      },
+      {
+        id: "1.4",
+        content: "On weekends, we eat breakfast together. My mother makes eggs and toast. After breakfast, we go to the park. We play football and have fun.",
+      },
+      {
+        id: "1.5",
+        content: "I love my family very much. We help each other every day. Family is very important to me.",
+      },
+    ],
+    funFact: "In Spain, families often eat dinner very late - sometimes at 9 or 10 PM!",
     questions: [
       {
         id: "r1-q1",
+        type: "multipleChoice",
         question: "Where is Maria from?",
         options: ["France", "Spain", "Italy", "Germany"],
         correctAnswer: 1,
+        hint: "Look at the first sentence of section 1.1",
       },
       {
         id: "r1-q2",
+        type: "multipleChoice",
         question: "What is Maria's father's job?",
         options: ["Doctor", "Nurse", "Teacher", "Engineer"],
         correctAnswer: 2,
+        hint: "Check section 1.1 for Carlos's profession",
       },
       {
         id: "r1-q3",
-        question: "How old is Pablo?",
-        options: ["12 years old", "13 years old", "14 years old", "15 years old"],
-        correctAnswer: 3,
+        type: "ordering",
+        question: "Put these activities in the order they happen on weekends:",
+        items: [
+          { id: "a", text: "Go to the park" },
+          { id: "b", text: "Eat breakfast together" },
+          { id: "c", text: "Play football" },
+        ],
+        correctOrder: ["b", "a", "c"],
+        hint: "Read section 1.4 carefully",
       },
       {
         id: "r1-q4",
-        question: "What does the family do on weekends?",
-        options: ["Go shopping", "Go to the park", "Watch TV", "Visit grandparents"],
-        correctAnswer: 1,
+        type: "matching",
+        question: "Match each person with their role or activity:",
+        pairs: [
+          { id: "p1", left: "Carlos", right: "Teacher" },
+          { id: "p2", left: "Ana", right: "Nurse" },
+          { id: "p3", left: "Pablo", right: "Plays video games" },
+          { id: "p4", left: "Maria", right: "Reads books" },
+        ],
+        hint: "Find each family member in sections 1.1 and 1.2",
+      },
+      {
+        id: "r1-q5",
+        type: "trueFalse",
+        question: "Which statement is TRUE?",
+        statements: [
+          { id: "s1", text: "Maria has two brothers.", isCorrect: false },
+          { id: "s2", text: "The family lives in Barcelona.", isCorrect: false },
+          { id: "s3", text: "Maria's room has a bookshelf.", isCorrect: true },
+          { id: "s4", text: "Pablo is 12 years old.", isCorrect: false },
+        ],
+        hint: "Check the ages in section 1.2 and the room description in 1.3",
+      },
+      {
+        id: "r1-q6",
+        type: "trueFalse",
+        question: "Which statement is FALSE?",
+        statements: [
+          { id: "s1", text: "Maria is from Spain.", isCorrect: true },
+          { id: "s2", text: "The house has three bedrooms.", isCorrect: true },
+          { id: "s3", text: "Maria's mother makes pancakes for breakfast.", isCorrect: false },
+          { id: "s4", text: "The family goes to the park on weekends.", isCorrect: true },
+        ],
+        hint: "What does Maria's mother make for breakfast?",
       },
     ],
   },
@@ -43,37 +101,87 @@ I love my family very much.`,
     id: "reading-2",
     title: "A Day at School",
     level: "beginner",
-    content: `Tom wakes up at 7 o'clock every day. He eats breakfast with his family. Then he takes the bus to school. His school starts at 8:30.
-
-Tom's favorite subject is math. He thinks math is interesting. He also likes art class because he can draw pictures. Tom does not like history. He thinks it is boring.
-
-At lunchtime, Tom eats in the cafeteria with his friends. They talk about sports and video games. Tom's best friend is Mike. They play together after school.
-
-School finishes at 3 o'clock. Tom takes the bus home. He does his homework before dinner. After dinner, he watches TV for one hour. Then he goes to bed at 9 o'clock.`,
+    category: "Education",
+    description: "Follow Tom through his typical school day and learn about daily routines.",
+    sections: [
+      {
+        id: "1.1",
+        content: "Tom wakes up at 7 o'clock every day. He eats breakfast with his family. Then he takes the bus to school. His school starts at 8:30.",
+      },
+      {
+        id: "1.2",
+        content: "Tom's favorite subject is math. He thinks math is interesting. He also likes art class because he can draw pictures. Tom does not like history. He thinks it is boring.",
+      },
+      {
+        id: "1.3",
+        content: "At lunchtime, Tom eats in the cafeteria with his friends. They talk about sports and video games. Tom's best friend is Mike. They play together after school.",
+      },
+      {
+        id: "1.4",
+        content: "School finishes at 3 o'clock. Tom takes the bus home. He does his homework before dinner. After dinner, he watches TV for one hour. Then he goes to bed at 9 o'clock.",
+      },
+    ],
+    funFact: "The average student spends about 1,000 hours per year at school!",
     questions: [
       {
         id: "r2-q1",
+        type: "multipleChoice",
         question: "What time does Tom wake up?",
         options: ["6 o'clock", "7 o'clock", "8 o'clock", "9 o'clock"],
         correctAnswer: 1,
+        hint: "Check the first sentence of section 1.1",
       },
       {
         id: "r2-q2",
-        question: "What is Tom's favorite subject?",
-        options: ["History", "Art", "Math", "English"],
-        correctAnswer: 2,
+        type: "ordering",
+        question: "Put Tom's daily activities in the correct order:",
+        items: [
+          { id: "a", text: "Takes the bus to school" },
+          { id: "b", text: "Wakes up at 7 o'clock" },
+          { id: "c", text: "Eats breakfast" },
+          { id: "d", text: "School starts" },
+        ],
+        correctOrder: ["b", "c", "a", "d"],
+        hint: "Follow the sequence in section 1.1",
       },
       {
         id: "r2-q3",
-        question: "Who is Tom's best friend?",
-        options: ["John", "Mike", "David", "Peter"],
-        correctAnswer: 1,
+        type: "fillTable",
+        question: "Put each subject in the correct category:",
+        categories: [
+          { id: "likes", label: "Tom Likes" },
+          { id: "dislikes", label: "Tom Doesn't Like" },
+        ],
+        items: [
+          { id: "i1", text: "Math", categoryId: "likes" },
+          { id: "i2", text: "Art", categoryId: "likes" },
+          { id: "i3", text: "History", categoryId: "dislikes" },
+        ],
+        hint: "Look at section 1.2 for Tom's opinions about subjects",
       },
       {
         id: "r2-q4",
-        question: "What time does school finish?",
-        options: ["2 o'clock", "3 o'clock", "4 o'clock", "5 o'clock"],
-        correctAnswer: 1,
+        type: "matching",
+        question: "Match the time with the activity:",
+        pairs: [
+          { id: "p1", left: "7 o'clock", right: "Wake up" },
+          { id: "p2", left: "8:30", right: "School starts" },
+          { id: "p3", left: "3 o'clock", right: "School finishes" },
+          { id: "p4", left: "9 o'clock", right: "Go to bed" },
+        ],
+        hint: "Find all the times mentioned in sections 1.1 and 1.4",
+      },
+      {
+        id: "r2-q5",
+        type: "trueFalse",
+        question: "Which statement is TRUE?",
+        statements: [
+          { id: "s1", text: "Tom's favorite subject is history.", isCorrect: false },
+          { id: "s2", text: "Tom eats lunch alone.", isCorrect: false },
+          { id: "s3", text: "Mike is Tom's best friend.", isCorrect: true },
+          { id: "s4", text: "Tom watches TV before doing homework.", isCorrect: false },
+        ],
+        hint: "Check sections 1.3 and 1.4",
       },
     ],
   },
@@ -81,39 +189,93 @@ School finishes at 3 o'clock. Tom takes the bus home. He does his homework befor
     id: "reading-3",
     title: "Shopping at the Supermarket",
     level: "elementary",
-    content: `Lisa goes to the supermarket every Saturday. She makes a shopping list before she goes. Today, she needs to buy many things.
-
-First, Lisa goes to the fruit section. She buys apples, bananas, and oranges. The apples cost $2. The bananas cost $1.50. The oranges cost $3.
-
-Next, she goes to the dairy section. She gets milk and cheese. She also buys eggs. Lisa always checks the date on the milk.
-
-Then, Lisa goes to the bread section. She buys a loaf of bread and some rolls. The bread is fresh and smells good.
-
-Finally, Lisa pays at the checkout. The total is $25. She pays with her credit card. The cashier gives her a receipt. Lisa puts everything in bags and goes home.`,
+    category: "Daily Life",
+    description: "Join Lisa on her Saturday shopping trip and learn about food vocabulary.",
+    sections: [
+      {
+        id: "1.1",
+        content: "Lisa goes to the supermarket every Saturday. She makes a shopping list before she goes. Today, she needs to buy many things.",
+      },
+      {
+        id: "1.2",
+        content: "First, Lisa goes to the fruit section. She buys apples, bananas, and oranges. The apples cost $2. The bananas cost $1.50. The oranges cost $3.",
+      },
+      {
+        id: "1.3",
+        content: "Next, she goes to the dairy section. She gets milk and cheese. She also buys eggs. Lisa always checks the date on the milk.",
+      },
+      {
+        id: "1.4",
+        content: "Then, Lisa goes to the bread section. She buys a loaf of bread and some rolls. The bread is fresh and smells good.",
+      },
+      {
+        id: "1.5",
+        content: "Finally, Lisa pays at the checkout. The total is $25. She pays with her credit card. The cashier gives her a receipt. Lisa puts everything in bags and goes home.",
+      },
+    ],
+    funFact: "The first supermarket opened in the United States in 1930!",
     questions: [
       {
         id: "r3-q1",
+        type: "multipleChoice",
         question: "When does Lisa go to the supermarket?",
         options: ["Every Friday", "Every Saturday", "Every Sunday", "Every Monday"],
         correctAnswer: 1,
+        hint: "Check the first sentence of section 1.1",
       },
       {
         id: "r3-q2",
-        question: "How much do the bananas cost?",
-        options: ["$1", "$1.50", "$2", "$2.50"],
-        correctAnswer: 1,
+        type: "ordering",
+        question: "Put the sections Lisa visits in the correct order:",
+        items: [
+          { id: "a", text: "Bread section" },
+          { id: "b", text: "Fruit section" },
+          { id: "c", text: "Checkout" },
+          { id: "d", text: "Dairy section" },
+        ],
+        correctOrder: ["b", "d", "a", "c"],
+        hint: "Look at the beginning of sections 1.2, 1.3, 1.4, and 1.5",
       },
       {
         id: "r3-q3",
-        question: "What does Lisa check on the milk?",
-        options: ["The price", "The date", "The brand", "The size"],
-        correctAnswer: 1,
+        type: "fillTable",
+        question: "Sort the items into the correct section:",
+        categories: [
+          { id: "fruit", label: "Fruit Section" },
+          { id: "dairy", label: "Dairy Section" },
+          { id: "bread", label: "Bread Section" },
+        ],
+        items: [
+          { id: "i1", text: "Apples", categoryId: "fruit" },
+          { id: "i2", text: "Milk", categoryId: "dairy" },
+          { id: "i3", text: "Rolls", categoryId: "bread" },
+          { id: "i4", text: "Cheese", categoryId: "dairy" },
+          { id: "i5", text: "Bananas", categoryId: "fruit" },
+        ],
+        hint: "Read what Lisa buys in each section",
       },
       {
         id: "r3-q4",
-        question: "How does Lisa pay?",
-        options: ["With cash", "With a check", "With a credit card", "With her phone"],
-        correctAnswer: 2,
+        type: "matching",
+        question: "Match the fruit with its price:",
+        pairs: [
+          { id: "p1", left: "Apples", right: "$2" },
+          { id: "p2", left: "Bananas", right: "$1.50" },
+          { id: "p3", left: "Oranges", right: "$3" },
+        ],
+        hint: "Find the prices in section 1.2",
+      },
+      {
+        id: "r3-q5",
+        type: "trueFalse",
+        question: "Which statement is FALSE?",
+        statements: [
+          { id: "s1", text: "Lisa makes a shopping list.", isCorrect: true },
+          { id: "s2", text: "Lisa pays with cash.", isCorrect: false },
+          { id: "s3", text: "The total is $25.", isCorrect: true },
+          { id: "s4", text: "Lisa checks the date on the milk.", isCorrect: true },
+        ],
+        hint: "How does Lisa pay at the checkout?",
       },
     ],
   },
@@ -121,39 +283,90 @@ Finally, Lisa pays at the checkout. The total is $25. She pays with her credit c
     id: "reading-4",
     title: "The Weather Today",
     level: "beginner",
-    content: `Today is Monday. The weather is different in different places.
-
-In New York, it is sunny and warm. The temperature is 25 degrees Celsius. People are wearing t-shirts and shorts. Children are playing in the park. It is a beautiful day.
-
-In London, it is cloudy and rainy. The temperature is 15 degrees Celsius. People are wearing jackets and carrying umbrellas. They walk quickly because they don't want to get wet.
-
-In Moscow, it is cold and snowy. The temperature is -5 degrees Celsius. People are wearing thick coats, hats, and gloves. The streets are covered in white snow.
-
-What is the weather like where you live?`,
+    category: "Weather",
+    description: "Explore different weather conditions around the world.",
+    sections: [
+      {
+        id: "1.1",
+        content: "Today is Monday. The weather is different in different places around the world.",
+      },
+      {
+        id: "1.2",
+        content: "In New York, it is sunny and warm. The temperature is 25 degrees Celsius. People are wearing t-shirts and shorts. Children are playing in the park. It is a beautiful day.",
+      },
+      {
+        id: "1.3",
+        content: "In London, it is cloudy and rainy. The temperature is 15 degrees Celsius. People are wearing jackets and carrying umbrellas. They walk quickly because they don't want to get wet.",
+      },
+      {
+        id: "1.4",
+        content: "In Moscow, it is cold and snowy. The temperature is -5 degrees Celsius. People are wearing thick coats, hats, and gloves. The streets are covered in white snow.",
+      },
+      {
+        id: "1.5",
+        content: "What is the weather like where you live? Is it hot or cold? Sunny or rainy?",
+      },
+    ],
+    funFact: "The hottest temperature ever recorded on Earth was 56.7°C in Death Valley, California!",
     questions: [
       {
         id: "r4-q1",
+        type: "multipleChoice",
         question: "What day is it?",
         options: ["Sunday", "Monday", "Tuesday", "Wednesday"],
         correctAnswer: 1,
+        hint: "Check the first sentence",
       },
       {
         id: "r4-q2",
-        question: "What is the weather like in New York?",
-        options: ["Cold and snowy", "Cloudy and rainy", "Sunny and warm", "Windy and cold"],
-        correctAnswer: 2,
+        type: "matching",
+        question: "Match each city with its weather:",
+        pairs: [
+          { id: "p1", left: "New York", right: "Sunny and warm" },
+          { id: "p2", left: "London", right: "Cloudy and rainy" },
+          { id: "p3", left: "Moscow", right: "Cold and snowy" },
+        ],
+        hint: "Find the weather description for each city",
       },
       {
         id: "r4-q3",
-        question: "What are people in London carrying?",
-        options: ["Sunglasses", "Umbrellas", "Hats", "Bags"],
-        correctAnswer: 1,
+        type: "fillTable",
+        question: "Match the temperature to the correct city:",
+        categories: [
+          { id: "newyork", label: "New York" },
+          { id: "london", label: "London" },
+          { id: "moscow", label: "Moscow" },
+        ],
+        items: [
+          { id: "i1", text: "25°C", categoryId: "newyork" },
+          { id: "i2", text: "15°C", categoryId: "london" },
+          { id: "i3", text: "-5°C", categoryId: "moscow" },
+        ],
+        hint: "Find the temperature for each city in sections 1.2, 1.3, and 1.4",
       },
       {
         id: "r4-q4",
-        question: "What is the temperature in Moscow?",
-        options: ["5 degrees", "0 degrees", "-5 degrees", "-10 degrees"],
-        correctAnswer: 2,
+        type: "ordering",
+        question: "Order the cities from warmest to coldest:",
+        items: [
+          { id: "a", text: "Moscow" },
+          { id: "b", text: "New York" },
+          { id: "c", text: "London" },
+        ],
+        correctOrder: ["b", "c", "a"],
+        hint: "Compare the temperatures: 25°C, 15°C, and -5°C",
+      },
+      {
+        id: "r4-q5",
+        type: "trueFalse",
+        question: "Which statement is TRUE?",
+        statements: [
+          { id: "s1", text: "People in New York are wearing coats.", isCorrect: false },
+          { id: "s2", text: "People in London are carrying umbrellas.", isCorrect: true },
+          { id: "s3", text: "It is warm in Moscow.", isCorrect: false },
+          { id: "s4", text: "Children in London are playing in the park.", isCorrect: false },
+        ],
+        hint: "What are people in London doing to stay dry?",
       },
     ],
   },
@@ -161,39 +374,101 @@ What is the weather like where you live?`,
     id: "reading-5",
     title: "At the Restaurant",
     level: "elementary",
-    content: `Sarah and her friend Emma go to a restaurant for lunch. The restaurant is called "The Garden Café." It is a nice place with beautiful flowers.
-
-A waiter comes to their table. He gives them the menu. Sarah looks at the menu carefully. There are many choices.
-
-Sarah orders a chicken sandwich and a glass of orange juice. Emma orders a vegetable salad and a cup of tea. They wait for their food.
-
-After fifteen minutes, the waiter brings their food. The chicken sandwich looks delicious. The salad is fresh and colorful. They enjoy their meal and talk about their plans for the weekend.
-
-When they finish, Sarah asks for the bill. The total is $18. They leave a tip for the waiter. Then they say goodbye and leave the restaurant.`,
+    category: "Food & Dining",
+    description: "Join Sarah and Emma for lunch and learn restaurant vocabulary.",
+    sections: [
+      {
+        id: "1.1",
+        content: "Sarah and her friend Emma go to a restaurant for lunch. The restaurant is called \"The Garden Café.\" It is a nice place with beautiful flowers.",
+      },
+      {
+        id: "1.2",
+        content: "A waiter comes to their table. He gives them the menu. Sarah looks at the menu carefully. There are many choices.",
+      },
+      {
+        id: "1.3",
+        content: "Sarah orders a chicken sandwich and a glass of orange juice. Emma orders a vegetable salad and a cup of tea. They wait for their food.",
+      },
+      {
+        id: "1.4",
+        content: "After fifteen minutes, the waiter brings their food. The chicken sandwich looks delicious. The salad is fresh and colorful. They enjoy their meal and talk about their plans for the weekend.",
+      },
+      {
+        id: "1.5",
+        content: "When they finish, Sarah asks for the bill. The total is $18. They leave a tip for the waiter. Then they say goodbye and leave the restaurant.",
+      },
+    ],
+    funFact: "The word \"restaurant\" comes from French and originally meant a place to restore yourself with food!",
     questions: [
       {
         id: "r5-q1",
+        type: "multipleChoice",
         question: "What is the name of the restaurant?",
         options: ["The Flower Shop", "The Garden Café", "The Green House", "The Food Place"],
         correctAnswer: 1,
+        hint: "Check section 1.1",
       },
       {
         id: "r5-q2",
-        question: "What does Sarah order to drink?",
-        options: ["Tea", "Coffee", "Orange juice", "Water"],
-        correctAnswer: 2,
+        type: "ordering",
+        question: "Put the events in the correct order:",
+        items: [
+          { id: "a", text: "The waiter brings the food" },
+          { id: "b", text: "Sarah and Emma arrive at the restaurant" },
+          { id: "c", text: "They order their food" },
+          { id: "d", text: "Sarah asks for the bill" },
+          { id: "e", text: "The waiter gives them the menu" },
+        ],
+        correctOrder: ["b", "e", "c", "a", "d"],
+        hint: "Follow the story from section 1.1 to 1.5",
       },
       {
         id: "r5-q3",
-        question: "How long do they wait for their food?",
-        options: ["Five minutes", "Ten minutes", "Fifteen minutes", "Twenty minutes"],
-        correctAnswer: 2,
+        type: "matching",
+        question: "Match each person with their order:",
+        pairs: [
+          { id: "p1", left: "Sarah's food", right: "Chicken sandwich" },
+          { id: "p2", left: "Sarah's drink", right: "Orange juice" },
+          { id: "p3", left: "Emma's food", right: "Vegetable salad" },
+          { id: "p4", left: "Emma's drink", right: "Tea" },
+        ],
+        hint: "Read section 1.3 carefully",
       },
       {
         id: "r5-q4",
-        question: "What do they leave for the waiter?",
-        options: ["A gift", "A note", "A tip", "A card"],
-        correctAnswer: 2,
+        type: "fillTable",
+        question: "Sort the items into food and drinks:",
+        categories: [
+          { id: "food", label: "Food" },
+          { id: "drinks", label: "Drinks" },
+        ],
+        items: [
+          { id: "i1", text: "Chicken sandwich", categoryId: "food" },
+          { id: "i2", text: "Orange juice", categoryId: "drinks" },
+          { id: "i3", text: "Vegetable salad", categoryId: "food" },
+          { id: "i4", text: "Tea", categoryId: "drinks" },
+        ],
+        hint: "Think about what you eat vs. what you drink",
+      },
+      {
+        id: "r5-q5",
+        type: "trueFalse",
+        question: "Which statement is FALSE?",
+        statements: [
+          { id: "s1", text: "The restaurant has beautiful flowers.", isCorrect: true },
+          { id: "s2", text: "They wait 30 minutes for their food.", isCorrect: false },
+          { id: "s3", text: "The total bill is $18.", isCorrect: true },
+          { id: "s4", text: "They leave a tip for the waiter.", isCorrect: true },
+        ],
+        hint: "How long do they wait for the food?",
+      },
+      {
+        id: "r5-q6",
+        type: "multipleChoice",
+        question: "What do Sarah and Emma talk about during their meal?",
+        options: ["Their jobs", "Their weekend plans", "The weather", "Their families"],
+        correctAnswer: 1,
+        hint: "Check section 1.4",
       },
     ],
   },

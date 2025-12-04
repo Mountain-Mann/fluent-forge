@@ -58,20 +58,68 @@ export const quizScores = pgTable("quiz_scores", {
   completedAt: timestamp("completed_at").defaultNow(),
 });
 
-// Reading Passage Schema
+// Reading Passage Schema - Enhanced with sections and multiple question types
 export interface ReadingPassage {
   id: string;
   title: string;
-  level: "beginner" | "elementary";
-  content: string;
+  level: "beginner" | "elementary" | "intermediate";
+  category: string;
+  description: string;
+  imageUrl?: string;
+  sections: PassageSection[];
   questions: ReadingQuestion[];
+  funFact?: string;
 }
 
-export interface ReadingQuestion {
+export interface PassageSection {
+  id: string; // e.g., "1.1", "1.2"
+  content: string;
+}
+
+// Discriminated union for different question types
+export type ReadingQuestion = 
+  | MultipleChoiceQuestion
+  | OrderingQuestion
+  | MatchingQuestion
+  | FillTableQuestion
+  | TrueFalseQuestion;
+
+export interface BaseQuestion {
   id: string;
+  hint?: string;
+}
+
+export interface MultipleChoiceQuestion extends BaseQuestion {
+  type: "multipleChoice";
   question: string;
   options: string[];
-  correctAnswer: number;
+  correctAnswer: number; // Index of correct option
+}
+
+export interface OrderingQuestion extends BaseQuestion {
+  type: "ordering";
+  question: string;
+  items: { id: string; text: string }[];
+  correctOrder: string[]; // Array of item IDs in correct order
+}
+
+export interface MatchingQuestion extends BaseQuestion {
+  type: "matching";
+  question: string;
+  pairs: { id: string; left: string; right: string }[];
+}
+
+export interface FillTableQuestion extends BaseQuestion {
+  type: "fillTable";
+  question: string;
+  categories: { id: string; label: string }[];
+  items: { id: string; text: string; categoryId: string }[];
+}
+
+export interface TrueFalseQuestion extends BaseQuestion {
+  type: "trueFalse";
+  question: string; // e.g., "Which statement is TRUE?" or "Which is FALSE?"
+  statements: { id: string; text: string; isCorrect: boolean }[];
 }
 
 // Dialogue Schema
