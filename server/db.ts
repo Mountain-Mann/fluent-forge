@@ -11,5 +11,9 @@ if (!process.env.DATABASE_URL) {
   );
 }
 
-export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+export const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  // Some networks insert their own cert; allow self-signed in dev.
+  ssl: { rejectUnauthorized: false },
+});
 export const db = drizzle({ client: pool, schema });

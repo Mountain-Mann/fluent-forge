@@ -8,7 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { LogIn, LogOut, User } from "lucide-react";
+import { User } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export function UserMenu() {
@@ -25,16 +25,8 @@ export function UserMenu() {
 
   if (!isAuthenticated) {
     return (
-      <Button
-        variant="outline"
-        size="sm"
-        onClick={() => {
-          window.location.href = "/api/login";
-        }}
-        className="gap-2"
-        data-testid="button-login"
-      >
-        <LogIn className="h-4 w-4" />
+      <Button variant="outline" size="sm" className="gap-2" disabled>
+        <User className="h-4 w-4" />
         <span className="hidden sm:inline">{t("auth.login")}</span>
       </Button>
     );
@@ -89,13 +81,10 @@ export function UserMenu() {
         </div>
         <DropdownMenuSeparator />
         <DropdownMenuItem
-          onClick={() => {
-            window.location.href = "/api/logout";
-          }}
-          className="cursor-pointer text-destructive focus:text-destructive"
+          className="cursor-pointer"
+          disabled
           data-testid="button-logout"
         >
-          <LogOut className="mr-2 h-4 w-4" />
           {t("auth.logout")}
         </DropdownMenuItem>
       </DropdownMenuContent>

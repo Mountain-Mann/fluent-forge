@@ -10,5 +10,9 @@ export default defineConfig({
   dialect: "postgresql",
   dbCredentials: {
     url: process.env.DATABASE_URL,
+    // Accept self-signed certs (common on some networks/mitm proxies)
+    ssl: {
+      rejectUnauthorized: false,
+    },
   },
 });

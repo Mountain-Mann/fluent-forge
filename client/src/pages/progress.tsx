@@ -12,8 +12,7 @@ import {
   GraduationCap,
   Trophy,
   Target,
-  TrendingUp,
-  LogIn
+  TrendingUp
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/hooks/useAuth";
@@ -32,14 +31,14 @@ export default function ProgressPage() {
 
   const { data: progress, isLoading: progressLoading } = useQuery<UserProgressData>({
     queryKey: ["/api/progress"],
-    enabled: isAuthenticated,
+    enabled: true,
   });
 
   const { data: stats, isLoading: statsLoading } = useQuery<ProgressStats>({
     queryKey: ["/api/progress/stats"],
   });
 
-  const isLoading = authLoading || (isAuthenticated && (progressLoading || statsLoading));
+  const isLoading = authLoading || progressLoading || statsLoading;
 
   const getProgressPercentage = (completed: number, total: number) => {
     if (total === 0) return 0;
@@ -155,29 +154,7 @@ export default function ProgressPage() {
         </p>
       </div>
 
-      {!isAuthenticated ? (
-        <Card className="p-12 text-center">
-          <div className="flex flex-col items-center gap-4">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10">
-              <LogIn className="h-10 w-10 text-primary" />
-            </div>
-            <div>
-              <h2 className="text-xl font-semibold mb-2">{t("auth.loginRequired")}</h2>
-              <p className="text-muted-foreground mb-4">{t("progress.keepLearning")}</p>
-              <Button
-                onClick={() => {
-                  window.location.href = "/api/login";
-                }}
-                className="gap-2"
-                data-testid="button-login-progress"
-              >
-                <LogIn className="h-4 w-4" />
-                {t("auth.login")}
-              </Button>
-            </div>
-          </div>
-        </Card>
-      ) : !hasProgress ? (
+      {!hasProgress ? (
         <Card className="p-12 text-center">
           <div className="flex flex-col items-center gap-4">
             <div className="flex h-20 w-20 items-center justify-center rounded-full bg-muted">

@@ -18,6 +18,15 @@ import { grammar } from "./data/grammar";
 export interface IStorage {
   // User operations (required for Replit Auth)
   getUser(id: string): Promise<User | undefined>;
+  getUserByEmail(email: string): Promise<User | undefined>;
+  createUser(data: {
+    email: string;
+    passwordHash: string;
+    firstName?: string;
+    lastName?: string;
+    profileImageUrl?: string;
+  }): Promise<User>;
+  ensureDemoUser(): Promise<User>;
   upsertUser(user: UpsertUser): Promise<User>;
   
   // Content operations
@@ -41,6 +50,39 @@ export class DatabaseStorage implements IStorage {
   // User operations for Replit Auth
   async getUser(id: string): Promise<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user;
+  }
+
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.email, email));
+    return user;
+  }
+
+  async createUser(data: {
+    email: string;
+    passwordHash: string;
+    firstName?: string;
+    lastName?: string;
+    profileImageUrl?: string;
+  }): Promise<User> {
+    const [user] = await db.insert(users).values(data).returning();
+    return user;
+  }
+
+  async ensureDemoUser(): Promise<User> {
+    const existing = await this.getUserByEmail("demo@example.com");
+    if (existing) return existing;
+
+    const [user] = await db
+      .insert(users)
+      .values({
+        email: "demo@example.com",
+        passwordHash: "demo",
+        firstName: "Demo",
+        lastName: "User",
+        profileImageUrl: "",
+      })
+      .returning();
     return user;
   }
 
